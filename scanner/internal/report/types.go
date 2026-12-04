@@ -65,7 +65,7 @@ type ScoreBreakdown struct {
 	SkippedChecks []SkippedCheck `json:"skipped_checks,omitempty"`
 }
 
-// ScanReport is the full output of a ShrikeOps Scan
+// ScanReport is the full output of a Thornward Scan
 type ScanReport struct {
 	ScanID    string         `json:"scan_id"`
 	CreatedAt string         `json:"created_at"`

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Thornward logo"><title>Thornward</title><g>
+  <path d="M128 14 L220 48 V124 C220 184 180 224 128 242 C76 224 36 184 36 124 V48 Z" fill="#4A0F20"/>
+  <path d="M128 28 L206 57 V124 C206 176 172 210 128 226 C84 210 50 176 50 124 V57 Z" fill="#7B1E34"/>
+  <path d="M120 208 C118 160 122 100 127 42 C129 42 129 42 129 42 C134 100 138 160 136 208 C134 216 122 216 120 208 Z" fill="#F6EFE6"/>
+  <path d="M123 174 C110 166 96 154 82 140 C100 146 112 150 124 152 Z" fill="#F6EFE6"/>
+  <path d="M132 136 C146 128 160 116 174 102 C156 108 144 112 131 114 Z" fill="#F6EFE6"/>
+  <path d="M125 102 C114 96 104 86 94 72 C108 78 116 81 126 82 Z" fill="#F6EFE6"/>
+</g></svg>

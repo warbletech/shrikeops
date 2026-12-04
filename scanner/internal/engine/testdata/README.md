@@ -1,7 +1,7 @@
 # Test fixtures
 
 - `manifests/good`, `manifests/bad`: copied from
-  [warbletech/shrikeops-demo](https://github.com/warbletech/shrikeops-demo) `k8s/` (Apache-2.0).
+  [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) `k8s/` (Apache-2.0).
 - `tools/<tool>/<dir>-<name>.json`: real output of the external tools for each manifest,
   used to test the parsers and scoring without the binaries installed.
   Captured with pluto v5.24.4, polaris 10.2.5, kube-score 1.20.0:

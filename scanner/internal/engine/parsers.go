@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/report"
 )
 
 // ── pluto ────────────────────────────────────────────────────────────────────

@@ -1,9 +1,9 @@
-// Package scan is the public API for embedding ShrikeOps scans (Starling Lite, CI).
+// Package scan is the public API for embedding Thornward scans (Starling Lite, CI).
 package scan
 
 import (
-	"github.com/warbletech/shrikeops/scanner/internal/engine"
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/engine"
+	"github.com/warbletech/thornward/scanner/internal/report"
 )
 
 // Finding is a single scan result.

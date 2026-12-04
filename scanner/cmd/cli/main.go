@@ -8,8 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/warbletech/shrikeops/scanner/internal/engine"
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/engine"
+	"github.com/warbletech/thornward/scanner/internal/report"
 )
 
 // Set via -ldflags "-X main.version=... -X main.commit=..." (see Makefile).
@@ -27,14 +27,13 @@ const (
 )
 
 func bannerText() string {
-	return `
- ____  _          _ _         ___
-/ ___|| |__  _ __(_) | _____ / _ \ _ __  ___
-\___ \| '_ \| '__| | |/ / _ \ | | | '_ \/ __|
- ___) | | | | |  | |   <  __/ |_| | |_) \__ \
-|____/|_| |_|_|  |_|_|\_\___|\___/| .__/|___/
-  Kubernetes Helm Safety Gate     |_|  v` + version + `
-`
+	return "\n" +
+		" _____ _                                           _\n" +
+		"|_   _| |__   ___  _ __ _ ____      ____ _ _ __ __| |\n" +
+		"  | | | '_ \\ / _ \\| '__| '_ \\ \\ /\\ / / _` | '__/ _` |\n" +
+		"  | | | | | | (_) | |  | | | \\ V  V / (_| | | | (_| |\n" +
+		"  |_| |_| |_|\\___/|_|  |_| |_|\\_/\\_/ \\__,_|_|  \\__,_|\n" +
+		"  Kubernetes manifest and Helm safety gate  v" + version + "\n"
 }
 
 // isTerminal reports whether f is an interactive terminal (no x/term dependency).
@@ -45,7 +44,7 @@ func isTerminal(f *os.File) bool {
 
 // maybeBanner prints the banner to stderr, only for interactive human use.
 func maybeBanner(jsonOutput bool) {
-	if jsonOutput || !isTerminal(os.Stderr) || os.Getenv("SHRIKEOPS_NO_BANNER") != "" {
+	if jsonOutput || !isTerminal(os.Stderr) || os.Getenv("THORNWARD_NO_BANNER") != "" {
 		return
 	}
 	fmt.Fprint(os.Stderr, bannerText())
@@ -101,7 +100,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	switch args[0] {
 	case "version", "--version":
-		fmt.Fprintf(stdout, "shrikeops version %s (commit %s)\n", version, commit)
+		fmt.Fprintf(stdout, "thornward version %s (commit %s)\n", version, commit)
 		return exitOK
 	case "scan":
 	default:
@@ -112,7 +111,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 
 	o, err := parseScanArgs(args[1:])
 	if err != nil {
-		fmt.Fprintf(stderr, "usage: shrikeops scan <file|-> [--json] [--allow-incomplete]: %v\n", err)
+		fmt.Fprintf(stderr, "usage: thornward scan <file|-> [--json] [--allow-incomplete]: %v\n", err)
 		return exitUsage
 	}
 	maybeBanner(o.json)
@@ -158,7 +157,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 }
 
 func incompleteWarning(r *report.ScanReport, allowed bool) string {
-	msg := "shrikeops: WARNING: scan INCOMPLETE — skipped:"
+	msg := "thornward: WARNING: scan INCOMPLETE — skipped:"
 	for _, s := range r.Score.SkippedChecks {
 		msg += fmt.Sprintf(" %s (%s)", s.Tool, s.Reason)
 	}
@@ -173,7 +172,7 @@ func incompleteWarning(r *report.ScanReport, allowed bool) string {
 
 func printHuman(w io.Writer, r *report.ScanReport) {
 	s := r.Score
-	fmt.Fprintf(w, "\n%s ShrikeOps Scan — %s%s\n", bold("📋"), r.Source, reset())
+	fmt.Fprintf(w, "\n%s Thornward Scan — %s%s\n", bold("📋"), r.Source, reset())
 	fmt.Fprintf(w, "  Scan ID : %s\n", r.ScanID)
 	if s.Complete {
 		fmt.Fprintf(w, "  Score   : %s%.1f/100 (%s)%s\n", colorForGrade(s.Grade), s.Overall, s.Grade, reset())
@@ -257,7 +256,7 @@ func reset() string          { return "\033[0m" }
 
 func printHelp(w io.Writer) {
 	fmt.Fprint(w, `
-usage: shrikeops <command> [flags]
+usage: thornward <command> [flags]
 
 Commands:
   scan <file|->   Scan a Kubernetes manifest (multi-doc YAML) or rendered Helm output
@@ -276,8 +275,8 @@ Exit codes:
   3  scan incomplete: a required tool (pluto, polaris, kube-score) is missing or failed
 
 Examples:
-  shrikeops scan ./manifests/deployment.yaml
-  helm template ./my-chart | shrikeops scan -
-  shrikeops scan ./deploy.yaml --json | jq .score
+  thornward scan ./manifests/deployment.yaml
+  helm template ./my-chart | thornward scan -
+  thornward scan ./deploy.yaml --json | jq .score
 `)
 }
