@@ -218,6 +218,14 @@ docker run -i --rm --entrypoint shrikeops ghcr.io/warble-tech/shrikeops:latest s
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+## Foundation
+
+A CNCF Sandbox application covering Heron Ops and ShrikeOps was submitted on 4 December 2026:
+
+https://github.com/cncf/sandbox/issues/561
+
+This is **not** a CNCF project. The TOC has not voted to accept it, and no Contribution Agreement has been signed. Do not describe it as donated, contributed, or hosted by the CNCF.
+
 ## License
 
 Apache-2.0 © Warble Cloud / ChirpStack LLP
