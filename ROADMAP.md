@@ -6,6 +6,8 @@
 ## Now
 
 - Add a licence scan of the npm frontend dependencies.
+- Expand automated tests and cut regular tagged releases (v0.1.0 exists).
+- Document policy authoring so others can contribute rules.
 
 ## Open for community input
 
