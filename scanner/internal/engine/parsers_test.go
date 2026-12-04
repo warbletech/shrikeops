@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/report"
 )
 
 func toolOut(t *testing.T, tool, fixture string) []byte {

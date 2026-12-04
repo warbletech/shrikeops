@@ -1,4 +1,4 @@
-# ⚠️  INTENTIONALLY MISCONFIGURED — for ShrikeOps demo
+# ⚠️  INTENTIONALLY MISCONFIGURED — for Thornward demo
 # Expected scan result: score ~51, grade D
 # Findings: deprecated API versions (CRITICAL via Pluto),
 #           no PodDisruptionBudget (HIGH), missing labels (MEDIUM)

@@ -7,18 +7,18 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/report"
 )
 
 const demoBad = "../../internal/engine/testdata/manifests/bad/privileged-pod.yaml"
 
-// Issue #14: banner must say ShrikeOps, never KestrelOps.
+// Issue #14: banner must say Thornward, never KestrelOps or ShrikeOps.
 func TestBannerText(t *testing.T) {
 	b := bannerText()
 	if strings.Contains(b, "| ' / ___ ___|") || strings.Contains(strings.ToLower(b), "kestrel") {
 		t.Fatal("banner still contains the KestrelOps art")
 	}
-	if !strings.Contains(b, "/ ___|| |__") || !strings.Contains(b, "v"+version) {
+	if strings.Contains(b, "/ ___|| |__") || !strings.Contains(b, "|_   _| |__") || !strings.Contains(b, "v"+version) {
 		t.Fatalf("unexpected banner:\n%s", b)
 	}
 }

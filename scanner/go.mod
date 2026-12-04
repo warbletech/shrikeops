@@ -1,4 +1,4 @@
-module github.com/warbletech/shrikeops/scanner
+module github.com/warbletech/thornward/scanner
 
 go 1.25.0
 

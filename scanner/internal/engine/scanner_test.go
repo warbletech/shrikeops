@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/report"
 )
 
 func TestComputeScore(t *testing.T) {
@@ -73,7 +73,7 @@ func TestComputeScore(t *testing.T) {
 	}
 }
 
-// End-to-end scoring of the shrikeops-demo manifests using recorded tool output.
+// End-to-end scoring of the thornward-demo manifests using recorded tool output.
 func TestRunDemoManifests(t *testing.T) {
 	tests := []struct {
 		fixture string

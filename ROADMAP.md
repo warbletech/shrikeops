@@ -5,6 +5,7 @@
 
 ## Now
 
+- Finish the rename from ShrikeOps to Thornward and cut the first release with the new binary, image and formula names.
 - Add a licence scan of the npm frontend dependencies.
 - Expand automated tests and cut regular tagged releases (v0.1.0 exists).
 - Document policy authoring so others can contribute rules.

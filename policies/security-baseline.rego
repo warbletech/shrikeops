@@ -1,4 +1,4 @@
-package shrikeops.security
+package thornward.security
 
 # METADATA
 # title: Deny privileged containers

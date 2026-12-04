@@ -1,6 +1,6 @@
 # Maintainers
 
-Maintainers of **shrikeops**. The Company column is required so that employer
+Maintainers of **thornward**. The Company column is required so that employer
 diversity is visible (see [GOVERNANCE.md](GOVERNANCE.md)).
 
 | Name | GitHub ID | Company |

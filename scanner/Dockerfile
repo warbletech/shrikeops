@@ -3,8 +3,8 @@ WORKDIR /app
 COPY go.mod go.sum* ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -o shrikeops-scanner ./cmd/main.go \
- && CGO_ENABLED=0 go build -o shrikeops ./cmd/cli
+RUN CGO_ENABLED=0 go build -o thornward-scanner ./cmd/main.go \
+ && CGO_ENABLED=0 go build -o thornward ./cmd/cli
 
 FROM alpine:3.19
 ARG TARGETARCH=amd64
@@ -22,9 +22,9 @@ RUN apk add --no-cache ca-certificates curl tar \
     | tar -xz -C /usr/local/bin kube-score \
  && pluto version && polaris version && kube-score version
 
-COPY --from=builder /app/shrikeops-scanner /usr/local/bin/shrikeops-scanner
-# CLI is included too: docker run --entrypoint shrikeops IMAGE scan - < manifest.yaml
-COPY --from=builder /app/shrikeops /usr/local/bin/shrikeops
+COPY --from=builder /app/thornward-scanner /usr/local/bin/thornward-scanner
+# CLI is included too: docker run --entrypoint thornward IMAGE scan - < manifest.yaml
+COPY --from=builder /app/thornward /usr/local/bin/thornward
 
 EXPOSE 8090
-ENTRYPOINT ["shrikeops-scanner"]
+ENTRYPOINT ["thornward-scanner"]

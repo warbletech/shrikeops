@@ -1,17 +1,19 @@
-# ShrikeOps 🐦
+# Thornward
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/warbletech/warble-army/main/brand/shrike-ops/shrike-ops-logo.jpg" alt="ShrikeOps" width="120" />
+  <img src="brand/thornward-icon.svg" alt="Thornward logo: a thorned stem on a shield" width="120" />
 </p>
 
-> The Kubernetes security scanner that catches bugs and impales them on thorns.
+> A thorn-hedge ward for your cluster: catch misconfigurations before they reach production.
 
-**ShrikeOps** is a self-hostable, open-source Kubernetes manifest & Helm chart analyser built by [Warble Cloud](https://warblecloud.com) / the [Warble Army](https://github.com/warbletech/warble-army) flock. Like the shrike — a carnivorous songbird that hunts, catches, and impales its prey — ShrikeOps hunts misconfigurations, catches vulnerabilities, and pins them to a scored report before they reach production.
+**Thornward** is a self-hostable, open-source Kubernetes manifest & Helm chart analyser built by [Warble Cloud](https://warblecloud.com) / the [Warble Army](https://github.com/warbletech/warble-army) flock. Like a thorn hedge set around a garden, Thornward stands between your manifests and your cluster: it catches misconfigurations and vulnerabilities and pins them to a scored report before they reach production.
 
-Community Edition home (planned): **[warbleoss.org](https://warbleoss.org)** · Pairs with **Heron Ops** (cluster MCP) and **Starling Lite**.
+> **Formerly ShrikeOps.** The project was renamed to Thornward on 4 December 2026 to avoid a conflict with an existing company called Shrike Ops. The repository moved from `warbletech/shrikeops` to `warbletech/thornward` (GitHub redirects the old URLs). The binary, Go module, container image, Homebrew formula, Rego package and environment variable changed; see [Renamed from ShrikeOps](#renamed-from-shrikeops).
 
-[![Release](https://img.shields.io/github/v/release/warbletech/shrikeops)](https://github.com/warbletech/shrikeops/releases)
-[![Go Report Card](https://goreportcard.com/badge/github.com/warbletech/shrikeops)](https://goreportcard.com/report/github.com/warbletech/shrikeops)
+Community home: **[warbleoss.org](https://warbleoss.org)** · Pairs with **[Fenward](https://github.com/warbletech/fenward)** (read-first Kubernetes MCP server, formerly Heron Ops) and **Starling Lite**.
+
+[![Release](https://img.shields.io/github/v/release/warbletech/thornward)](https://github.com/warbletech/thornward/releases)
+[![Go Report Card](https://goreportcard.com/badge/github.com/warbletech/thornward)](https://goreportcard.com/report/github.com/warbletech/thornward)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Part of **Warble OSS** ([warbleoss.org](https://warbleoss.org)) and the Warble Cloud product family · [warblecloud.com](https://warblecloud.com)
@@ -31,7 +33,7 @@ Part of **Warble OSS** ([warbleoss.org](https://warbleoss.org)) and the Warble C
 
 ---
 
-## ShrikeOps Score
+## Thornward Score
 
 ```
 Overall Score = Security (40%) + API Stability (20%) + Reliability (25%) + Lint (15%)
@@ -50,7 +52,7 @@ Penalty per finding: critical 25 · high 15 · medium 7 · low 3 · info 0 (each
 
 ### Incomplete scans
 
-ShrikeOps never scores a check that did not run. If `pluto`, `polaris` or `kube-score` is missing from `PATH`
+Thornward never scores a check that did not run. If `pluto`, `polaris` or `kube-score` is missing from `PATH`
 (or fails / returns unparseable output):
 
 - the category it feeds is **not scored** (`n/a` in the CLI, `0` in JSON) and the overall score is re-weighted over the checks that did run;
@@ -70,7 +72,7 @@ ShrikeOps never scores a check that did not run. If `pluto`, `polaris` or `kube-
 ## Project Structure
 
 ```
-shrikeops/
+thornward/
 ├── scanner/        # Go — scan engine (Pluto, Polaris, kube-score, YAML lint)
 │   ├── cmd/        # main entrypoint + HTTP server (Gin)
 │   └── internal/
@@ -87,7 +89,7 @@ shrikeops/
 
 ## Requirements
 
-The `shrikeops` binary orchestrates three external scanners. **All three must be on `PATH`** for a complete (graded) scan:
+The `thornward` binary orchestrates three external scanners. **All three must be on `PATH`** for a complete (graded) scan:
 
 | Tool | Tested version | Install |
 |---|---|---|
@@ -103,7 +105,7 @@ curl -fsSL https://github.com/FairwindsOps/polaris/releases/download/v10.2.5/pol
 curl -fsSL https://github.com/zegl/kube-score/releases/download/v1.20.0/kube-score_1.20.0_linux_amd64.tar.gz | sudo tar -xz -C /usr/local/bin kube-score
 ```
 
-The Docker image (`ghcr.io/warble-tech/shrikeops`) already contains all three, plus the `shrikeops` CLI.
+The Docker image (`ghcr.io/warbletech/thornward`) already contains all three, plus the `thornward` CLI.
 Without them, scans are reported as **incomplete** (see [Incomplete scans](#incomplete-scans)).
 
 ## Installation
@@ -114,36 +116,36 @@ Without them, scans are reported as **incomplete** (see [Incomplete scans](#inco
 # Add WarbleTech tap
 brew tap warble-tech/tap
 
-# Install ShrikeOps
-brew install shrikeops
+# Install Thornward
+brew install thornward
 
 # Upgrade to latest version
-brew upgrade shrikeops
+brew upgrade thornward
 ```
 
 ### GitHub Releases (All Platforms)
 
-Download pre-built binaries from [GitHub Releases](https://github.com/warbletech/shrikeops/releases):
+Download pre-built binaries from [GitHub Releases](https://github.com/warbletech/thornward/releases):
 
 | Platform | Binary |
 |----------|--------|
-| macOS (Intel) | `shrikeops-darwin-amd64` |
-| macOS (Apple Silicon) | `shrikeops-darwin-arm64` |
-| Linux (x86_64) | `shrikeops-linux-amd64` |
-| Linux (ARM64) | `shrikeops-linux-arm64` |
-| Windows (x86_64) | `shrikeops-windows-amd64.exe` |
+| macOS (Intel) | `thornward-darwin-amd64` |
+| macOS (Apple Silicon) | `thornward-darwin-arm64` |
+| Linux (x86_64) | `thornward-linux-amd64` |
+| Linux (ARM64) | `thornward-linux-arm64` |
+| Windows (x86_64) | `thornward-windows-amd64.exe` |
 
 ```bash
 # Example: macOS Intel
-curl -L https://github.com/warbletech/shrikeops/releases/latest/download/shrikeops-darwin-amd64 -o shrikeops
-chmod +x shrikeops
-sudo mv shrikeops /usr/local/bin/
+curl -L https://github.com/warbletech/thornward/releases/latest/download/thornward-darwin-amd64 -o thornward
+chmod +x thornward
+sudo mv thornward /usr/local/bin/
 ```
 
 ### Docker / GitHub Container Registry
 
 ```bash
-docker pull ghcr.io/warble-tech/shrikeops:latest
+docker pull ghcr.io/warbletech/thornward:latest
 ```
 
 ---
@@ -154,16 +156,16 @@ docker pull ghcr.io/warble-tech/shrikeops:latest
 
 ```bash
 # Scan a Kubernetes manifest file (multi-document YAML is fine)
-shrikeops scan ./manifests/deployment.yaml
+thornward scan ./manifests/deployment.yaml
 
 # Scan a Helm chart: render it first, then scan from stdin
-helm template ./charts/my-app | shrikeops scan -
+helm template ./charts/my-app | thornward scan -
 
 # JSON output (stdout is pure JSON; the banner only goes to an interactive stderr)
-shrikeops scan ./manifests/deployment.yaml --json | jq .score
+thornward scan ./manifests/deployment.yaml --json | jq .score
 
 # Run without the external tools (report is marked incomplete, exit 0)
-shrikeops scan ./manifests/deployment.yaml --allow-incomplete
+thornward scan ./manifests/deployment.yaml --allow-incomplete
 ```
 
 Exit codes: `0` ok · `1` usage/I/O error · `2` critical or high findings · `3` scan incomplete (missing/failed tool).
@@ -192,18 +194,18 @@ curl -X POST http://localhost:8090/scan \
 
 ```bash
 # HTTP scanner API on :8090
-docker run -p 8090:8090 ghcr.io/warble-tech/shrikeops:latest
+docker run -p 8090:8090 ghcr.io/warbletech/thornward:latest
 # CLI
-docker run -i --rm --entrypoint shrikeops ghcr.io/warble-tech/shrikeops:latest scan - < deployment.yaml
+docker run -i --rm --entrypoint thornward ghcr.io/warbletech/thornward:latest scan - < deployment.yaml
 ```
 
 ---
 
 ## Roadmap
 
-- [x] CLI tool: `shrikeops scan ./chart` ✓ Released v0.1.0
+- [x] CLI tool: `thornward scan ./chart` ✓ Released v0.1.0
 - [x] Homebrew tap installation ✓ Available via `brew tap warble-tech/tap`
-- [x] GitHub Container Registry publishing ✓ `ghcr.io/warble-tech/shrikeops`
+- [x] GitHub Container Registry publishing ✓ `ghcr.io/warbletech/thornward`
 - [ ] GitHub App — scan PRs automatically
 - [ ] Helm chart upload via UI
 - [ ] Git webhook integration
@@ -218,11 +220,26 @@ docker run -i --rm --entrypoint shrikeops ghcr.io/warble-tech/shrikeops:latest s
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+## Renamed from ShrikeOps
+
+| What | Before | After |
+|---|---|---|
+| Repository | `warbletech/shrikeops` | `warbletech/thornward` (old URLs redirect) |
+| Demo repository | `warbletech/shrikeops-demo` | `warbletech/thornward-demo` |
+| Go module | `github.com/warbletech/shrikeops/scanner` | `github.com/warbletech/thornward/scanner` |
+| CLI / server binaries | `shrikeops`, `shrikeops-scanner` | `thornward`, `thornward-scanner` |
+| Release assets | `shrikeops-<os>-<arch>` | `thornward-<os>-<arch>` (from the first release after the rename; v0.1.0 assets keep the old names) |
+| Container image | `ghcr.io/warbletech/shrikeops` | `ghcr.io/warbletech/thornward` (published from the next tag) |
+| Homebrew formula | `shrikeops` | `thornward` |
+| Rego package | `shrikeops.security` | `thornward.security` (update custom policies that import it) |
+| Environment variable | `SHRIKEOPS_NO_BANNER` | `THORNWARD_NO_BANNER` |
+| Frontend npm package (private) | `ShrikeOps-frontend` | `thornward-frontend` |
+
+The score formula, JSON report fields and exit codes are unchanged.
+
 ## Foundation
 
-A CNCF Sandbox application covering Heron Ops and ShrikeOps was submitted on 4 December 2026:
-
-https://github.com/cncf/sandbox/issues/561
+A CNCF Sandbox application was first submitted on 4 December 2026 under the old names Heron Ops and ShrikeOps (https://github.com/cncf/sandbox/issues/561). After the rename it was refiled as **Fenward and Thornward**: https://github.com/cncf/sandbox/issues/564. Fenward and Thornward are not CNCF projects, and nothing has been donated or accepted.
 
 This is **not** a CNCF project. The TOC has not voted to accept it, and no Contribution Agreement has been signed. Do not describe it as donated, contributed, or hosted by the CNCF.
 

@@ -6,7 +6,7 @@ LDFLAGS := -X main.version=$(VERSION) -X main.commit=$(COMMIT)
 
 build:
 	mkdir -p bin
-	cd scanner && go build -ldflags "$(LDFLAGS)" -o ../bin/shrikeops ./cmd/cli/main.go
+	cd scanner && go build -ldflags "$(LDFLAGS)" -o ../bin/thornward ./cmd/cli/main.go
 
 clean:
 	rm -rf bin/
