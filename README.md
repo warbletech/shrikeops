@@ -239,7 +239,7 @@ The score formula, JSON report fields and exit codes are unchanged.
 
 ## Foundation
 
-A CNCF Sandbox application was first submitted on 4 December 2026 under the old names Heron Ops and ShrikeOps (https://github.com/cncf/sandbox/issues/561). After the rename it is being refiled as **Fenward and Thornward**; this section will link the new application issue.
+A CNCF Sandbox application was first submitted on 4 December 2026 under the old names Heron Ops and ShrikeOps (https://github.com/cncf/sandbox/issues/561). After the rename it was refiled as **Fenward and Thornward**: https://github.com/cncf/sandbox/issues/564. Fenward and Thornward are not CNCF projects, and nothing has been donated or accepted.
 
 This is **not** a CNCF project. The TOC has not voted to accept it, and no Contribution Agreement has been signed. Do not describe it as donated, contributed, or hosted by the CNCF.
 
