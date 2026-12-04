@@ -220,4 +220,4 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 ## License
 
-Apache-2.0 © Warble Cloud / ChirpStack LLP
+Apache-2.0 © Warblecloud, LLC
