@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/warbletech/shrikeops/scanner/internal/report"
+	"github.com/warbletech/thornward/scanner/internal/report"
 	"gopkg.in/yaml.v3"
 )
 
@@ -21,7 +21,7 @@ type ScanRequest struct {
 	Source   string `json:"source"`   // filename or repo URL label
 }
 
-// externalTool describes one third-party scanner ShrikeOps shells out to.
+// externalTool describes one third-party scanner Thornward shells out to.
 type externalTool struct {
 	Name     string
 	Category report.Category
@@ -139,7 +139,7 @@ func runExternal(t externalTool, manifest string) ([]report.Finding, *report.Ski
 	var stdin []byte
 	var args []string
 	if t.NeedsFile {
-		f, err := os.CreateTemp("", "shrikeops-*.yaml")
+		f, err := os.CreateTemp("", "thornward-*.yaml")
 		if err != nil {
 			return nil, skip("cannot create temp file: " + err.Error())
 		}
@@ -190,7 +190,7 @@ func runYAMLLint(content string) []report.Finding {
 	return findings
 }
 
-// categoryWeights are the documented ShrikeOps score weights.
+// categoryWeights are the documented Thornward score weights.
 var categoryWeights = map[report.Category]float64{
 	report.CategorySecurity:    0.40,
 	report.CategoryDeprecated:  0.20,
@@ -198,7 +198,7 @@ var categoryWeights = map[report.Category]float64{
 	report.CategoryYAML:        0.15, // "lint clean" = helm + yaml
 }
 
-// computeScore calculates the weighted ShrikeOps score. Categories whose tool
+// computeScore calculates the weighted Thornward score. Categories whose tool
 // was skipped are not scored: they are reported as 0, excluded from Overall
 // (re-weighted over what did run) and the grade becomes N/A.
 func computeScore(findings []report.Finding, skipped []report.SkippedCheck) report.ScoreBreakdown {

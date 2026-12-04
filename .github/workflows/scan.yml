@@ -1,4 +1,4 @@
-name: ShrikeOps Scan
+name: Thornward Scan
 
 on:
   pull_request:
@@ -41,7 +41,7 @@ jobs:
         working-directory: scanner
         run: |
           go build ./...
-          go build -o shrikeops ./cmd/cli
+          go build -o thornward ./cmd/cli
 
       - name: Vet
         working-directory: scanner
@@ -60,7 +60,7 @@ jobs:
           for f in scanner/internal/engine/testdata/manifests/good/*.yaml scanner/internal/engine/testdata/manifests/bad/*.yaml; do
             name="$(basename "$(dirname "$f")")-$(basename "$f" .yaml)"
             rc=0
-            ./scanner/shrikeops scan "$f" --json > "scan-results/$name.json" || rc=$?
+            ./scanner/thornward scan "$f" --json > "scan-results/$name.json" || rc=$?
             grade=$(jq -r .score.grade "scan-results/$name.json")
             overall=$(jq -r .score.overall "scan-results/$name.json")
             echo "$name: $overall ($grade) exit=$rc"
@@ -76,6 +76,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: shrikeops-scan-results
+          name: thornward-scan-results
           path: scan-results/
           if-no-files-found: ignore

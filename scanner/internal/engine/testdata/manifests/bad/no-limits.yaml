@@ -1,4 +1,4 @@
-# ⚠️  INTENTIONALLY MISCONFIGURED — for ShrikeOps demo
+# ⚠️  INTENTIONALLY MISCONFIGURED — for Thornward demo
 # Expected scan result: score ~60, grade C
 # Findings: no resource limits (HIGH x3), no PDB (MEDIUM),
 #           no anti-affinity (MEDIUM), wildcard RBAC (HIGH)

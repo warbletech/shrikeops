@@ -1,6 +1,6 @@
 # Go
-scanner/kestrel-scanner
-scanner/kestrel
+scanner/thornward-scanner
+scanner/thornward
 *.exe
 
 # Next.js

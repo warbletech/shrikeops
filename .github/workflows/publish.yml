@@ -1,4 +1,4 @@
-name: Publish ShrikeOps CLI
+name: Publish Thornward CLI
 
 on:
   push:
@@ -52,12 +52,12 @@ jobs:
         run: |
           cd scanner
           go build -ldflags "-X main.version=$VERSION -X main.commit=${{ github.sha }}" \
-            -o shrikeops-${{ matrix.suffix }} ./cmd/cli/main.go
+            -o thornward-${{ matrix.suffix }} ./cmd/cli/main.go
 
       - uses: actions/upload-artifact@v4
         with:
-          name: shrikeops-${{ matrix.suffix }}
-          path: scanner/shrikeops-${{ matrix.suffix }}
+          name: thornward-${{ matrix.suffix }}
+          path: scanner/thornward-${{ matrix.suffix }}
 
   release:
     needs: build
@@ -65,14 +65,14 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: shrikeops-*
+          pattern: thornward-*
           merge-multiple: true
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.version || github.ref_name }}
-          files: shrikeops-*
+          files: thornward-*
           generate_release_notes: true
 
       - name: Dispatch Homebrew tap update with SHA256s
@@ -81,10 +81,10 @@ jobs:
           VERSION: ${{ inputs.version || github.ref_name }}
           TAP_TOKEN: ${{ secrets.TAP_REPO_TOKEN }}
         run: |
-          linux_amd64=$(sha256sum shrikeops-linux-amd64 | awk '{print $1}')
-          linux_arm64=$(sha256sum shrikeops-linux-arm64 | awk '{print $1}')
-          darwin_amd64=$(sha256sum shrikeops-darwin-amd64 | awk '{print $1}')
-          darwin_arm64=$(sha256sum shrikeops-darwin-arm64 | awk '{print $1}')
+          linux_amd64=$(sha256sum thornward-linux-amd64 | awk '{print $1}')
+          linux_arm64=$(sha256sum thornward-linux-arm64 | awk '{print $1}')
+          darwin_amd64=$(sha256sum thornward-darwin-amd64 | awk '{print $1}')
+          darwin_arm64=$(sha256sum thornward-darwin-arm64 | awk '{print $1}')
 
           curl -fsSL -X POST \
             -H "Authorization: Bearer $TAP_TOKEN" \
