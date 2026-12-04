@@ -246,3 +246,7 @@ This is **not** a CNCF project. The TOC has not voted to accept it, and no Contr
 ## License
 
 Apache-2.0 © Warblecloud, LLC
+
+## Imported: `shrikeops-demo` (now `thornward-demo`)
+
+The history of the public repo [`warbletech/thornward-demo`](https://github.com/warbletech/thornward-demo) (formerly `shrikeops-demo`) is imported under [`imports/shrikeops-demo/`](imports/shrikeops-demo/) via `git subtree add` (history preserved, no squash). The directory name and the imported files keep the pre-rename ShrikeOps wording as a historical snapshot; the maintained demo is `thornward-demo`. It is the public demo (k8s, demo scripts, docs, reports) of this Helm safety gate. Extra source branches were not imported: `docs/local-binary-scan`, `docs/warbletech-remaining`, `docs/warbletech-rename`, `feat/evaluator-broken-workloads`, `feat/evaluator-broken-workloads-more`. This PR does not archive the source.
